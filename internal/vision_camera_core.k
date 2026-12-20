@@ -1,4 +1,4 @@
-namespace core;
+namespace vision_camera_core;
 
 import std;
 
