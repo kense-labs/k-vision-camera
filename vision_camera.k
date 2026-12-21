@@ -11,12 +11,12 @@ struct Projection {
     in_frame: bool = false,
 }
 
-fn camera_diagnostic(rc: i64) -> const u8[:] {
+inline fn camera_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid camera intrinsics, image size, or non-positive depth Z";
 }
 
-fn calibrate(fx: f64, fy: f64, cx: f64, cy: f64, x: f64, y: f64, z: f64, img_w: i64, img_h: i64) -> Projection {
+inline fn calibrate(fx: f64, fy: f64, cx: f64, cy: f64, x: f64, y: f64, z: f64, img_w: i64, img_h: i64) -> Projection {
     if fx <= 0.0 || fy <= 0.0 || z <= 1.0e-9 || img_w < 1 || img_h < 1 {
         return Projection { ok: false, rc: 1, .. };
     }
